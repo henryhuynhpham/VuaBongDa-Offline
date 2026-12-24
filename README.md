@@ -6,11 +6,11 @@ Game đóng server lâu rồi, nhưng giờ đã chơi lại được: không c�
 
 | File | Dùng cho |
 |---|---|
-| `VuaBongDa_Offline_Official_1.1_64bit.apk` | Giả lập LDPlayer và điện thoại Android 64-bit (gần như mọi máy đời mới) |
+| `VuaBongDa_Offline_Official_1.1.1_64bit.apk` | Giả lập LDPlayer và điện thoại Android 64-bit (gần như mọi máy đời mới) |
 
 Đang chơi bản Official 1.0? Cứ cài đè bản mới lên, đội bóng và dữ liệu vẫn giữ nguyên.
 
-**Mới trong Official 1.1:** bộ 15 cầu thủ **Kattobi Itto / Buttobi Itto** (6 SS, 9 S, chỉ có ở Tranh Đoạt Mảnh Ghép), 20 cầu thủ mới (có 5 tuyển thủ Việt Nam), sửa vị trí, hạng và ảnh của nhiều thẻ cũ, thẻ S/SS nào cũng có combo, và sửa các lỗi của Official 1.0.
+**Mới trong Official 1.1.1:** bộ 15 cầu thủ **Kattobi Itto / Buttobi Itto** (6 SS, 9 S, chỉ có ở Tranh Đoạt Mảnh Ghép), 20 cầu thủ mới (có 5 tuyển thủ Việt Nam), sửa vị trí, hạng và ảnh của nhiều thẻ cũ, thẻ S/SS nào cũng có combo, và sửa các lỗi của Official 1.0.
 
 ---
 
