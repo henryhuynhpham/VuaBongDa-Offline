@@ -1,0 +1,47 @@
+{
+ "version": "1f044a760fc7",
+ "apk": [
+  "game_apk.000.wasm",
+  "game_apk.001.wasm",
+  "game_apk.002.wasm",
+  "game_apk.003.wasm",
+  "game_apk.004.wasm",
+  "game_apk.005.wasm",
+  "game_apk.006.wasm"
+ ],
+ "libs": {
+  "libcocos2d.so": "libcocos2d.so.gz.wasm",
+  "libcocosdenshion.so": "libcocosdenshion.so.gz.wasm",
+  "libtests.so": "libtests.so.gz.wasm"
+ },
+ "wasm": "vbd.wasm",
+ "sizes": {
+  "game_apk.000.wasm": 20000000,
+  "game_apk.001.wasm": 20000000,
+  "game_apk.002.wasm": 20000000,
+  "game_apk.003.wasm": 20000000,
+  "game_apk.004.wasm": 20000000,
+  "game_apk.005.wasm": 20000000,
+  "game_apk.006.wasm": 6333412,
+  "libcocos2d.so.gz.wasm": 729179,
+  "libcocosdenshion.so.gz.wasm": 19410,
+  "libtests.so.gz.wasm": 3191069,
+  "vbd.wasm": 2221446,
+  "server.js": 1006556
+ },
+ "hashes": {
+  "game_apk.000.wasm": "5b66e71e5605",
+  "game_apk.001.wasm": "c058a06f5efa",
+  "game_apk.002.wasm": "21f4dffd0f3d",
+  "game_apk.003.wasm": "4984736df151",
+  "game_apk.004.wasm": "ebb9bf511567",
+  "game_apk.005.wasm": "068a2dead5dd",
+  "game_apk.006.wasm": "806c4493e94c",
+  "libcocos2d.so.gz.wasm": "a4bc0c32b8f8",
+  "libcocosdenshion.so.gz.wasm": "2917104e3885",
+  "libtests.so.gz.wasm": "5750e6900bdd",
+  "vbd.wasm": "ef0b4ff276ec",
+  "server.js": "c47ef54a2065"
+ },
+ "total": 133501072
+}
