@@ -423,6 +423,49 @@ function makeAudio(vfs) {
   };
 }
 
+// phones: "compact" drops the header; held upright ("turned") the game area is turned 90° clockwise to fill the
+// screen, since the game itself is drawn sideways. --sw/--sh are the screen's size for the CSS.
+const view = { turned: false };
+(function layout() {
+  const coarse = matchMedia('(pointer: coarse)');
+  const apply = () => {
+    const w = innerWidth, h = innerHeight, phone = coarse.matches || Math.min(w, h) < 500;
+    view.turned = phone && h > w;
+    document.documentElement.style.setProperty('--sw', w + 'px');
+    document.documentElement.style.setProperty('--sh', h + 'px');
+    document.body.classList.toggle('compact', phone);
+    document.body.classList.toggle('turned', view.turned);
+  };
+  addEventListener('resize', apply);
+  addEventListener('orientationchange', () => setTimeout(apply, 100));
+  if (screen.orientation) screen.orientation.addEventListener('change', apply);
+  apply();
+  // full screen: hides the browser's bars; on Android it also locks the screen sideways
+  const root = document.documentElement;
+  const can = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const go = async () => {
+    try {
+      if (isFull()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      await (root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen());
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape').catch(() => { });
+    } catch (e) { toast('Trình duyệt này không cho chơi toàn màn hình.'); }
+  };
+  const btns = ['fshead', 'fsfloat', 'fscover'].map(id => $(id));
+  const sync = () => {
+    const full = isFull();
+    $('fshead').hidden = !can; $('fshead').textContent = full ? '⛶ Thoát toàn màn hình' : '⛶ Toàn màn hình';
+    $('fsfloat').hidden = !can || full || !document.body.classList.contains('compact');
+    $('fscover').hidden = !can || full || !document.body.classList.contains('compact');
+    setTimeout(apply, 50);
+  };
+  for (const b of btns) b.addEventListener('click', go);
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  addEventListener('resize', () => { $('fsfloat').hidden = !can || isFull() || !document.body.classList.contains('compact'); });
+  sync();
+})();
+
 // the GM button over the game (hidden until the Giftcode GM), draggable like the Android one
 function makeGmButton() {
   const b = document.createElement('button');
@@ -433,7 +476,8 @@ function makeGmButton() {
   b.addEventListener('pointermove', e => {
     if (!down) return;
     if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 12) moved = true;
-    if (moved) { b.style.left = (ox + e.clientX - sx) + 'px'; b.style.top = (oy + e.clientY - sy) + 'px'; b.style.bottom = 'auto'; b.style.transform = 'none'; }
+    const dx = view.turned ? e.clientY - sy : e.clientX - sx, dy = view.turned ? sx - e.clientX : e.clientY - sy;   // turned: screen moves are the game's turned 90°
+    if (moved) { b.style.left = (ox + dx) + 'px'; b.style.top = (oy + dy) + 'px'; b.style.bottom = 'auto'; b.style.transform = 'none'; }
   });
   b.addEventListener('pointerup', () => { if (down && !moved) window.vbdServer.gmOpen(); down = false; });
   return on => { b.hidden = !on; };
@@ -578,7 +622,13 @@ async function start() {
 
   // input: one finger, in the game's 960 x 640 coordinates
   let down = false;
-  const pos = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  const pos = e => {
+    if (view.turned) {   // the game area is turned 90° clockwise: screen (x, y) is the area's (y, width - x)
+      const lx = e.clientY, ly = innerWidth - e.clientX;
+      return [(lx - canvas.offsetLeft) * W / canvas.offsetWidth, (ly - canvas.offsetTop) * H / canvas.offsetHeight];
+    }
+    const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height];
+  };
   const queue = [];
   canvas.addEventListener('pointerdown', e => { down = true; canvas.setPointerCapture(e.pointerId); queue.push([0, ...pos(e)]); e.preventDefault(); });
   canvas.addEventListener('pointermove', e => { if (down) queue.push([1, ...pos(e)]); });
